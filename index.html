@@ -46,6 +46,7 @@
   .msg{background:var(--suave);border-radius:12px;padding:12px;margin:8px 0;user-select:all}
   .msg ul{margin:6px 0 0;padding-left:18px} .msg li{margin-bottom:4px}
   .foto{display:block;width:150px;border-radius:12px;margin:8px 0}
+  .ligar{display:inline-block;text-decoration:none;background:var(--texto);color:#fff;border-radius:10px;padding:8px 18px}
   .botoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
   dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;margin:14px 0}
   dt{color:var(--fraco)} dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -244,8 +245,13 @@ function ficha(l) {
     foto ? h('div', {}, [h('div', {class: 'fraco', texto: 'Mande esta foto (grupo Biblioteca Clínica Freire), como foto nova:'}),
       h('img', {class: 'foto', src: foto.img, alt: foto.legenda}), h('div', {class: 'fraco', texto: foto.legenda})]) : null,
     texto ? h('div', {class: 'msg', texto: texto}) : null,
+    c && c.roteiro ? h('div', {class: 'msg'}, [h('b', {texto: 'Na ligação'}),
+      h('ul', {}, c.roteiro.map(function (t) { return h('li', {texto: t}); }))]) : null,
+    c && c.audio ? h('div', {}, [h('div', {class: 'fraco', texto: 'Se não atender, grave este áudio:'}),
+      h('div', {class: 'msg', texto: c.audio})]) : null,
     h('div', {class: 'botoes'}, [copiar,
-      h('button', {texto: 'Já enviei', onclick: function () { if (confirm('Registrar contato de hoje com ' + l.nome + '?')) { fechar(); chamar().jaEnviei(l.tel); } }}),
+      c && c.roteiro ? h('a', {class: 'ligar', texto: 'Ligar', href: 'tel:+55' + l.tel.replace(/\D/g, '')}) : null,
+      h('button', {texto: c && c.roteiro ? 'Já liguei' : 'Já enviei', onclick: function () { if (confirm('Registrar contato de hoje com ' + l.nome + '?')) { fechar(); chamar().jaEnviei(l.tel); } }}),
       h('button', {texto: 'Marcar retorno', onclick: function () { retorno.hidden = false; }})]),
     retorno,
     linhasDe([['Quer', l.interesse], ['Incomoda', l.incomoda], ['Já enviamos', l.enviamos], ['Falta saber', l.falta],
