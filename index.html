@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
 <title>CRM Clínica Freire</title>
 <link rel="apple-touch-icon" href="icone.png">
 <link rel="icon" href="icone.png">
@@ -45,6 +45,7 @@
   .agora{font-weight:600;font-size:15px;margin-top:6px}
   .msg{background:var(--suave);border-radius:12px;padding:12px;margin:8px 0;user-select:all}
   .msg ul{margin:6px 0 0;padding-left:18px} .msg li{margin-bottom:4px}
+  .foto{display:block;width:150px;border-radius:12px;margin:8px 0}
   .botoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
   dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;margin:14px 0}
   dt{color:var(--fraco)} dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -209,12 +210,14 @@ function linhasDe(pares) {
 }
 
 function ficha(l) {
+  // Quem nunca respondeu segue a cadência; para os outros vale a mensagem escrita na planilha.
+  var c = l.cadencia, texto = c ? c.texto : l.msg, foto = c && D.fotos && D.fotos[c.foto];
   var passos = (l.etapa === 'Novo' || l.etapa === 'Em conversa') ? h('div', {class: 'passos'}, PASSOS.map(function (p, i) {
     return h('div', {class: i < l.passo ? 'feito' : (i === l.passo ? 'atual' : ''), texto: p});
   })) : null;
-  var copiar = l.msg ? h('button', {class: 'forte', texto: 'Copiar mensagem', onclick: function () {
+  var copiar = texto ? h('button', {class: 'forte', texto: 'Copiar mensagem', onclick: function () {
     var b = this;
-    navigator.clipboard.writeText(l.msg).then(function () { b.textContent = 'Copiada'; },
+    navigator.clipboard.writeText(texto).then(function () { b.textContent = 'Copiada'; },
       function () { alert('Toque na mensagem e copie.'); });
   }}) : null;
   var data = h('input', {type: 'date', 'aria-label': 'Data do retorno', min: D.hoje});
@@ -237,7 +240,10 @@ function ficha(l) {
     h('div', {class: 'agora', texto: 'Agora: ' + l.agora.toLowerCase()}),
     l.ligacao ? h('div', {class: 'msg'}, [h('b', {texto: 'Na ligação, tratar'}),
       h('ul', {}, l.ligacao.split(' | ').map(function (t) { return h('li', {texto: t}); }))]) : null,
-    l.msg ? h('div', {class: 'msg', texto: l.msg}) : null,
+    c ? h('div', {class: 'agora', texto: 'Cadência · ' + c.titulo}) : null,
+    foto ? h('div', {}, [h('div', {class: 'fraco', texto: 'Mande esta foto (grupo Biblioteca Clínica Freire), como foto nova:'}),
+      h('img', {class: 'foto', src: foto.img, alt: foto.legenda}), h('div', {class: 'fraco', texto: foto.legenda})]) : null,
+    texto ? h('div', {class: 'msg', texto: texto}) : null,
     h('div', {class: 'botoes'}, [copiar,
       h('button', {texto: 'Já enviei', onclick: function () { if (confirm('Registrar contato de hoje com ' + l.nome + '?')) { fechar(); chamar().jaEnviei(l.tel); } }}),
       h('button', {texto: 'Marcar retorno', onclick: function () { retorno.hidden = false; }})]),
