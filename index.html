@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self'; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'">
+<title>CRM Clínica Freire</title>
+<link rel="apple-touch-icon" href="icone.png">
+<link rel="icon" href="icone.png">
+<style>
+  :root{--fundo:#f5f4f1;--cartao:#fff;--texto:#1f1e1c;--fraco:#77746d;--linha:#e7e4de;--azul:#2563c9;--azulf:#e9f1fd;--suave:#efede8}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--fundo);color:var(--texto);font:14px/1.5 -apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif}
+  button{font:inherit;cursor:pointer;border:1px solid var(--linha);background:var(--cartao);color:var(--texto);border-radius:10px;padding:8px 14px}
+  button:hover{border-color:#c9c5bc}
+  button.forte{background:var(--texto);border-color:var(--texto);color:#fff}
+  input,select{font:inherit;width:100%;padding:10px 12px;border:1px solid var(--linha);border-radius:10px;background:var(--cartao)}
+  nav{position:fixed;top:0;bottom:0;left:0;width:190px;padding:20px 12px;background:var(--cartao);border-right:1px solid var(--linha);z-index:2}
+  nav .marca{font-weight:600;margin:0 10px 20px}
+  nav button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:none;color:var(--fraco);margin-bottom:4px;text-align:left}
+  nav button.ativo{background:var(--suave);color:var(--texto);font-weight:600}
+  nav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  main{margin-left:190px;padding:24px;max-width:1200px}
+  .topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .topo h1{font-size:22px;margin:0;font-weight:600}
+  .topo input{max-width:300px}
+  h2{font-size:14px;font-weight:600;margin:18px 0 8px}
+  .fraco{color:var(--fraco);font-size:13px}
+  .link{border:0;background:none;color:var(--azul);padding:4px 0}
+  .cartao{display:block;width:100%;text-align:left;margin-bottom:6px;padding:9px 12px;border-radius:12px}
+  .cartao b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cartao span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cartao.sel{border:2px solid var(--azul)}
+  .cartao .urgente{color:var(--azul)}
+  .duas{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:20px;align-items:start}
+  .ficha{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;padding:20px}
+  .duas .ficha{position:sticky;top:16px}
+  .ficha h3{margin:0;font-size:20px;font-weight:600}
+  .passos{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:14px 0}
+  .passos div{border-top:5px solid var(--linha);border-radius:3px;padding-top:4px;font-size:11px;color:var(--fraco)}
+  .passos div.feito{border-color:var(--azul);color:var(--texto)}
+  .passos div.atual{border-color:#a9c3ee;color:var(--azul);font-weight:600}
+  .agora{font-weight:600;font-size:15px;margin-top:6px}
+  .msg{background:var(--suave);border-radius:12px;padding:12px;margin:8px 0;user-select:all}
+  .msg ul{margin:6px 0 0;padding-left:18px} .msg li{margin-bottom:4px}
+  .botoes{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+  dl{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 12px;margin:14px 0}
+  dt{color:var(--fraco)} dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .numeros{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .numero{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px;text-align:left}
+  .numero b{display:block;font-size:28px;font-weight:600}
+  .caixa{background:var(--cartao);border:1px solid var(--linha);border-radius:14px;padding:14px 16px}
+  .barra{display:grid;grid-template-columns:130px 1fr 28px;gap:10px;align-items:center;margin:6px 0}
+  .barra i{display:block;height:8px;border-radius:4px;background:var(--azul)}
+  .kanban{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:10px;align-items:start;overflow-x:auto;padding-bottom:8px}
+  .coluna{background:var(--suave);border-radius:14px;padding:8px}
+  .coluna h2{margin:4px 6px 8px}
+  #fundo{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:3;overflow:auto;padding:24px 12px}
+  #fundo .ficha{max-width:560px;margin:0 auto}
+  [hidden]{display:none!important}
+  @media (max-width:760px){
+    nav{top:auto;right:0;width:auto;height:62px;padding:6px;display:flex;border-right:0;border-top:1px solid var(--linha)}
+    nav .marca{display:none}
+    nav button{flex-direction:column;gap:2px;justify-content:center;text-align:center;font-size:12px;padding:4px;margin:0}
+    main{margin:0;padding:14px 12px 80px}
+    .duas{display:block}
+    .duas>.ficha{display:none}
+    .cartao.sel{border:1px solid var(--linha)}
+    .topo input{max-width:none}
+  }
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main id="main"><p class="fraco">Carregando…</p></main>
+<div id="fundo" hidden></div>
+<script>
+var PAGINAS = [
+  ['Início', 'M3 11l9-7 9 7M5 10v10h14V10'],
+  ['Hoje', 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4'],
+  ['Funil', 'M4 4h4v16H4zM10 4h4v11h-4zM16 4h4v7h-4z']
+];
+var COLUNAS = [['Novo', 'Novo'], ['Em conversa', 'Em conversa'], ['Avaliação marcada', 'Avaliação marcada'],
+  ['Compareceu', 'Compareceu'], ['Encerrados', null]];
+var TODAS = ['Novo', 'Em conversa', 'Avaliação marcada', 'Compareceu', 'Fechou', 'Perdido'];
+var PASSOS = ['Entender', 'Mostrar caso', 'Explicar avaliação', 'Agendar'];
+var LOTE = 5;
+var D = null, pagina = 'Hoje', periodo = 'mes', busca = '', lista = null, sel = null, mais = {};
+
+// Todo texto da planilha entra por textContent.
+function h(tag, attrs, filhos) {
+  var e = document.createElement(tag);
+  Object.keys(attrs || {}).forEach(function (k) {
+    if (k.indexOf('on') === 0) e[k] = attrs[k]; else if (k === 'texto') e.textContent = attrs[k];
+    else e.setAttribute(k, attrs[k]);
+  });
+  [].concat(filhos || []).forEach(function (f) {
+    if (f) e.appendChild(typeof f === 'string' ? document.createTextNode(f) : f);
+  });
+  return e;
+}
+function icone(d) {
+  var ns = 'http://www.w3.org/2000/svg', s = document.createElementNS(ns, 'svg'), p = document.createElementNS(ns, 'path');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); p.setAttribute('d', d);
+  s.appendChild(p); return s;
+}
+function br(iso) { return iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) + '/' + iso.slice(0, 4) : ''; }
+function maiuscula(t) { return t.charAt(0).toUpperCase() + t.slice(1); }
+function porLinha(n) { return D.leads.filter(function (l) { return l.linha === n; })[0]; }
+function semAcento(t) { return String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(); }
+function estreita() { return window.matchMedia('(max-width: 760px)').matches; }
+
+var API = 'https://script.google.com/macros/s/AKfycbybMh_SBFA6E76iI7tiRIFV3O5NkLJUFpbgtcFur92vMYrKFMoW9xr7NvrZTUhMfjG2/exec';
+function lembrar(chave, valor) {
+  try {
+    if (valor === undefined) return localStorage.getItem(chave) || '';
+    localStorage.setItem(chave, valor);
+  } catch (e) {}
+  return valor || '';
+}
+var token = lembrar('crm');
+// O convite vem no fim do link (#convite=...). Essa parte não é enviada ao servidor do site.
+var convite = (location.hash.match(/convite=([\w-]+)/) || [])[1] || lembrar('crm_convite');
+if (convite) lembrar('crm_convite', convite);
+
+// Sem cookies: o Google não tenta usar as contas conectadas no navegador.
+function pedir(acao, args) {
+  return fetch(API, {method: 'POST', credentials: 'omit', body: JSON.stringify({acao: acao, args: args})})
+    .then(function (r) { return r.json(); })
+    .then(function (j) { if (j.erro) throw new Error(j.erro); return j.r; });
+}
+
+function carregar(d) { D = d; desenhar(); }
+function falhou(e) {
+  if (e.message === 'ENTRAR') { token = lembrar('crm', ''); return telaSenha(); }
+  alert('Não deu certo: ' + e.message);
+  if (!D) document.getElementById('main').textContent = 'Não consegui ler os dados. Recarregue a página.';
+}
+function chamar() {
+  var r = {};
+  ['dados', 'jaEnviei', 'marcarRetorno', 'mudarEtapa'].forEach(function (nome) {
+    r[nome] = function () { pedir(nome, [token].concat([].slice.call(arguments))).then(carregar, falhou); };
+  });
+  return r;
+}
+
+function telaSenha() {
+  D = null;
+  fechar();
+  document.getElementById('nav').hidden = true;
+  var main = document.getElementById('main');
+  main.textContent = '';
+  var senha = h('input', {type: 'password', 'aria-label': 'Senha', placeholder: 'Senha', autocomplete: 'current-password'});
+  var codigo = h('input', {type: 'text', inputmode: 'numeric', 'aria-label': 'Código do e-mail',
+    placeholder: 'Código que chegou no e-mail', autocomplete: 'one-time-code', style: 'margin-top:8px'});
+  codigo.hidden = true;
+  var aviso = h('p', {class: 'fraco', role: 'alert',
+    texto: convite ? '' : 'Este aparelho ainda não tem convite. Abra o seu link de convite.'});
+  var botao = h('button', {class: 'forte', type: 'submit', texto: 'Entrar'});
+  main.appendChild(h('form', {class: 'ficha', style: 'max-width:340px;margin:60px auto', onsubmit: function () {
+    botao.disabled = true; aviso.textContent = 'Conferindo…';
+    pedir('entrar', [convite, senha.value, lembrar('crm_aparelho'), codigo.value.trim()]).then(function (r) {
+      botao.disabled = false;
+      if (r.pedirCodigo) { codigo.hidden = false; aviso.textContent = 'Enviei um código para o seu e-mail.'; codigo.focus(); return; }
+      token = lembrar('crm', r.token); lembrar('crm_aparelho', r.aparelho);
+      document.getElementById('nav').hidden = false;
+      main.textContent = 'Carregando…'; chamar().dados();
+    }, function (e) { botao.disabled = false; aviso.textContent = e.message; });
+    return false;
+  }}, [h('h3', {texto: 'CRM Clínica Freire'}), h('p', {class: 'fraco', texto: 'Digite a sua senha.'}), senha, codigo,
+    h('div', {class: 'botoes'}, botao), aviso]));
+}
+
+function cartao(l) {
+  return h('button', {class: 'cartao' + (sel === l.linha && pagina === 'Hoje' && !lista && !busca ? ' sel' : ''),
+    onclick: function () { escolher(l.linha); }}, [
+    h('b', {texto: l.nome}),
+    h('span', {class: 'fraco' + (l.palavra === 'Pessoa' ? ' urgente' : ''), texto: maiuscula(l.aviso || l.agora)})
+  ]);
+}
+
+// Lista curta com "Ver mais".
+function lote(chave, ls, vazio) {
+  if (!ls.length) return [h('p', {class: 'fraco', texto: vazio})];
+  var n = mais[chave] || LOTE;
+  var partes = ls.slice(0, n).map(cartao);
+  if (ls.length > n) partes.push(h('button', {class: 'link', texto: 'Ver mais ' + (ls.length - n),
+    onclick: function () { mais[chave] = n + LOTE * 2; desenhar(); }}));
+  return partes;
+}
+
+function escolher(n) {
+  if (pagina === 'Hoje' && !lista && !busca && !estreita()) { sel = n; desenhar(); return; }
+  var fundo = document.getElementById('fundo');
+  fundo.textContent = '';
+  var f = ficha(porLinha(n));
+  f.insertBefore(h('button', {texto: 'Fechar', onclick: fechar, style: 'float:right'}), f.firstChild);
+  fundo.appendChild(f);
+  fundo.hidden = false;
+}
+function fechar() { document.getElementById('fundo').hidden = true; }
+
+function linhasDe(pares) {
+  var dl = h('dl');
+  pares.forEach(function (c) { if (c[1]) { dl.appendChild(h('dt', {texto: c[0]})); dl.appendChild(h('dd', {texto: c[1]})); } });
+  return dl;
+}
+
+function ficha(l) {
+  var passos = (l.etapa === 'Novo' || l.etapa === 'Em conversa') ? h('div', {class: 'passos'}, PASSOS.map(function (p, i) {
+    return h('div', {class: i < l.passo ? 'feito' : (i === l.passo ? 'atual' : ''), texto: p});
+  })) : null;
+  var copiar = l.msg ? h('button', {class: 'forte', texto: 'Copiar mensagem', onclick: function () {
+    var b = this;
+    navigator.clipboard.writeText(l.msg).then(function () { b.textContent = 'Copiada'; },
+      function () { alert('Toque na mensagem e copie.'); });
+  }}) : null;
+  var data = h('input', {type: 'date', 'aria-label': 'Data do retorno', min: D.hoje});
+  var motivo = h('input', {type: 'text', placeholder: 'Motivo do retorno', 'aria-label': 'Motivo do retorno'});
+  var retorno = h('div', {class: 'botoes'}, [data, motivo, h('button', {class: 'forte', texto: 'Salvar retorno', onclick: function () {
+    if (!data.value) return alert('Escolha a data.');
+    fechar(); chamar().marcarRetorno(l.tel, data.value, motivo.value);
+  }})]);
+  retorno.hidden = true;
+  var etapa = h('select', {'aria-label': 'Etapa', onchange: function () { fechar(); chamar().mudarEtapa(l.tel, this.value); }},
+    TODAS.map(function (e) { var o = h('option', {texto: e}); o.selected = e === l.etapa; return o; }));
+  var tudo = h('div', {}, [linhasDe([['Origem', l.origem], ['Chegou em', br(l.entrada)], ['Há quanto tempo', l.tempo],
+    ['Já tem lente', l.lente], ['Cidade', l.cidade], ['Objeções', l.objecoes], ['Observações', l.obs.split(' | ').join('\n')]]),
+    h('div', {class: 'fraco', texto: 'Etapa'}), etapa]);
+  tudo.hidden = true;
+  return h('div', {class: 'ficha'}, [
+    h('h3', {texto: l.nome}),
+    h('div', {class: 'fraco', texto: [l.etapa, l.tel, l.aviso].filter(Boolean).join(' · ')}),
+    passos,
+    h('div', {class: 'agora', texto: 'Agora: ' + l.agora.toLowerCase()}),
+    l.ligacao ? h('div', {class: 'msg'}, [h('b', {texto: 'Na ligação, tratar'}),
+      h('ul', {}, l.ligacao.split(' | ').map(function (t) { return h('li', {texto: t}); }))]) : null,
+    l.msg ? h('div', {class: 'msg', texto: l.msg}) : null,
+    h('div', {class: 'botoes'}, [copiar,
+      h('button', {texto: 'Já enviei', onclick: function () { if (confirm('Registrar contato de hoje com ' + l.nome + '?')) { fechar(); chamar().jaEnviei(l.tel); } }}),
+      h('button', {texto: 'Marcar retorno', onclick: function () { retorno.hidden = false; }})]),
+    retorno,
+    linhasDe([['Quer', l.interesse], ['Incomoda', l.incomoda], ['Já enviamos', l.enviamos], ['Falta saber', l.falta],
+      ['Orçamento', l.orcamento], ['Último contato', br(l.ultimo)],
+      ['Próximo retorno', br(l.proximo) + (l.motivo ? ' · ' + l.motivo : '')]]),
+    h('button', {class: 'link', texto: 'Ver histórico e todos os dados', onclick: function () { tudo.hidden = !tudo.hidden; }}),
+    tudo
+  ]);
+}
+
+function hoje() {
+  var ligar = D.ligar.map(porLinha), escrever = D.escrever.map(porLinha);
+  var todos = ligar.concat(escrever);
+  if (!porLinha(sel)) sel = todos.length ? todos[0].linha : null;
+  var esquerda = h('div', {}, [h('h2', {texto: 'Ligar · ' + ligar.length, style: 'margin-top:0'})]
+    .concat(lote('ligar', ligar, 'Ninguém para ligar.'), [h('h2', {texto: 'Escrever · ' + escrever.length})],
+      lote('escrever', escrever, 'Ninguém para escrever.')));
+  return [h('div', {class: 'duas'}, [esquerda, sel ? ficha(porLinha(sel)) : null])];
+}
+
+function doPeriodo() {
+  if (periodo === 'tudo') return D.leads;
+  var a = Number(D.hoje.slice(0, 4)), m = Number(D.hoje.slice(5, 7));
+  if (periodo === 'anterior') { m -= 1; if (!m) { m = 12; a -= 1; } }
+  var chave = a + '-' + (m < 10 ? '0' : '') + m;
+  return D.leads.filter(function (l) { return l.entrada.slice(0, 7) === chave; });
+}
+
+function numero(titulo, valor, aoTocar) {
+  return h(aoTocar ? 'button' : 'div', aoTocar ? {class: 'numero', onclick: aoTocar} : {class: 'numero'},
+    [h('span', {class: 'fraco', texto: titulo}), h('b', {texto: String(valor)})]);
+}
+
+function inicio() {
+  var ls = doPeriodo();
+  var conta = function (e) { return ls.filter(function (l) { return l.etapa === e; }).length; };
+  var escolha = h('select', {'aria-label': 'Período', style: 'max-width:180px;margin-bottom:10px', onchange: function () { periodo = this.value; desenhar(); }},
+    [['mes', 'Este mês'], ['anterior', 'Mês passado'], ['tudo', 'Tudo']].map(function (o) {
+      var op = h('option', {value: o[0], texto: o[1]}); op.selected = o[0] === periodo; return op;
+    }));
+  var maior = Math.max.apply(null, TODAS.map(conta).concat(1));
+  var atencao = function (titulo, filtro) {
+    var achados = D.leads.filter(filtro);
+    return numero(titulo, achados.length, function () { lista = {titulo: titulo, linhas: achados.map(function (l) { return l.linha; })}; desenhar(); });
+  };
+  return [escolha,
+    h('div', {class: 'numeros'}, [numero('Leads no período', ls.length), numero('Ativos', ls.length - conta('Perdido') - conta('Fechou')),
+      numero('Compareceram', conta('Compareceu') + conta('Fechou')), numero('Fecharam', conta('Fechou'))]),
+    h('h2', {texto: 'Onde estão os leads'}),
+    h('div', {class: 'caixa'}, TODAS.map(function (e) {
+      var i = h('i'); i.style.width = (100 * conta(e) / maior) + '%';
+      return h('div', {class: 'barra'}, [h('span', {texto: e}), h('div', {}, i), h('span', {texto: String(conta(e))})]);
+    })),
+    h('h2', {texto: 'Precisam de atenção'}),
+    h('div', {class: 'numeros'}, [
+      atencao('Esperando resposta nossa', function (l) { return l.palavra === 'Pessoa' && l.etapa !== 'Fechou'; }),
+      atencao('Retornos atrasados', function (l) { return l.proximo && l.proximo < D.hoje && ['Fechou', 'Perdido'].indexOf(l.etapa) < 0; }),
+      atencao('Datas combinadas', function (l) { return l.retorno > D.hoje; })
+    ])];
+}
+
+function funil() {
+  return [h('div', {class: 'kanban'}, COLUNAS.map(function (c) {
+    var ls = D.leads.filter(function (l) {
+      return c[1] ? l.etapa === c[1] : (l.etapa === 'Perdido' || l.etapa === 'Fechou');
+    });
+    var dentro;
+    if (!c[1] && !mais[c[0]]) {
+      dentro = [h('button', {class: 'link', texto: 'Ver perdidos e fechados', onclick: function () { mais[c[0]] = LOTE; desenhar(); }})];
+    } else {
+      dentro = lote(c[0], ls, 'Ninguém.');
+    }
+    return h('div', {class: 'coluna'}, [h('h2', {texto: c[0] + ' · ' + ls.length})].concat(dentro));
+  }))];
+}
+
+function desenhar() {
+  var nav = document.getElementById('nav');
+  nav.textContent = '';
+  nav.appendChild(h('div', {class: 'marca', texto: 'Clínica Freire'}));
+  PAGINAS.forEach(function (p) {
+    nav.appendChild(h('button', {class: p[0] === pagina ? 'ativo' : '', onclick: function () {
+      pagina = p[0]; lista = null; busca = ''; mais = {}; window.scrollTo(0, 0); desenhar();
+    }}, [icone(p[1]), h('span', {texto: p[0]})]));
+  });
+  var main = document.getElementById('main');
+  main.textContent = '';
+  var achados = h('div'), corpo = h('div');
+  var campo = h('input', {type: 'search', placeholder: 'Buscar por nome ou telefone', 'aria-label': 'Buscar'});
+  campo.value = busca;
+  var procurar = function () {
+    busca = campo.value;
+    var t = semAcento(busca).trim(), dig = t.replace(/\D/g, '');
+    corpo.hidden = !!t;
+    achados.textContent = '';
+    if (!t) return;
+    var ls = D.leads.filter(function (l) {
+      return semAcento(l.nome).indexOf(t) >= 0 || (dig && l.tel.replace(/\D/g, '').indexOf(dig) >= 0);
+    });
+    (ls.length ? ls.map(cartao) : [h('p', {class: 'fraco', texto: 'Ninguém encontrado.'})])
+      .forEach(function (c) { achados.appendChild(c); });
+  };
+  campo.oninput = procurar;
+  var partes = lista
+    ? [h('button', {texto: '← Voltar', onclick: function () { lista = null; desenhar(); }}), h('h2', {texto: lista.titulo})]
+        .concat(lote('lista', lista.linhas.map(porLinha), 'Ninguém.'))
+    : {'Início': inicio, 'Hoje': hoje, 'Funil': funil}[pagina]();
+  partes.forEach(function (p) { if (p) corpo.appendChild(p); });
+  var titulo = pagina === 'Hoje' ? 'Hoje, ' + br(D.hoje).slice(0, 5) : pagina;
+  main.appendChild(h('div', {class: 'topo'}, [h('h1', {texto: titulo}), campo]));
+  main.appendChild(achados);
+  main.appendChild(corpo);
+  procurar();
+}
+
+if (token) chamar().dados(); else telaSenha();
+</script>
+</body>
+</html>
